@@ -15,12 +15,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+      - uses: android-actions/setup-android@v3
       - run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
           mkdir -p app/src/main/assets app/src/main/java/com/saleh/quiz
           cp index.html questions.js icon.svg manifest.json sw.js app/src/main/assets/
           echo "pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }; dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }; rootProject.name='Quiz'; include ':app'" > settings.gradle
-          echo "plugins { id 'com.android.application' version '8.5.2' }; android { namespace 'com.saleh.quiz'; compileSdk 35; defaultConfig { applicationId 'com.saleh.quiz'; minSdk 23; targetSdk 28; versionCode 1; versionName '1.0' } }" > app/build.gradle
+          echo "plugins { id 'com.android.application' version '8.6.1' }; android { namespace 'com.saleh.quiz'; compileSdk 35; defaultConfig { applicationId 'com.saleh.quiz'; minSdk 23; targetSdk 35; versionCode 1; versionName '1.0' } }" > app/build.gradle
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:label="تحدي المعرفة" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false"><activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity></application></manifest>
           EOF
